@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2장. 언어 사용자의 지식 — 쉽게 배우기</title>
+<style>
+  :root {
+    --blue: #4A90D9;
+    --green: #27AE60;
+    --orange: #E67E22;
+    --purple: #8E44AD;
+    --red: #E74C3C;
+    --yellow: #F1C40F;
+    --bg: #F8F9FA;
+    --card: #FFFFFF;
+    --text: #2C3E50;
+    --light: #ECF0F1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.4em; font-weight: 800; margin-bottom: 12px; }
+  .hero p { font-size: 1.1em; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.85em;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .nav {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    justify-content: center;
+  }
+  .nav a {
+    text-decoration: none;
+    color: #555;
+    padding: 14px 16px;
+    font-size: 0.85em;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid currentColor;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5em;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.7em; font-weight: 800; }
+  .section-header .subtitle { font-size: 0.85em; opacity: 0.7; margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card h3 {
+    font-size: 1.15em;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .highlight-box {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    border-left: 5px solid;
+  }
+  .highlight-box.blue { background: #EBF5FB; border-color: var(--blue); }
+  .highlight-box.green { background: #EAFAF1; border-color: var(--green); }
+  .highlight-box.orange { background: #FEF9E7; border-color: var(--orange); }
+  .highlight-box.purple { background: #F5EEF8; border-color: var(--purple); }
+  .highlight-box.red { background: #FDEDEC; border-color: var(--red); }
+
+  .emoji-big { font-size: 2.5em; margin-bottom: 8px; display: block; }
+
+  .example-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .example-compare > div {
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .example-compare .good { background: #EAFAF1; }
+  .example-compare .bad { background: #FDEDEC; }
+  .example-compare .label {
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .example-compare .sentence { font-size: 1em; font-weight: 600; }
+
+  .tag {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin: 2px;
+  }
+  .tag.blue { background: #D6EAF8; color: #1A5276; }
+  .tag.green { background: #D5F5E3; color: #1D6A39; }
+  .tag.orange { background: #FDEBD0; color: #784212; }
+  .tag.purple { background: #E8DAEF; color: #512E5F; }
+  .tag.red { background: #FADBD8; color: #7B241C; }
+
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: var(--blue);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85em;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  .stat-card {
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+  }
+  .stat-card .num { font-size: 2.2em; font-weight: 800; }
+  .stat-card .label { font-size: 0.85em; opacity: 0.9; margin-top: 4px; }
+
+  .speech-bubble {
+    background: #F0F4FF;
+    border-radius: 16px;
+    padding: 16px 20px;
+    position: relative;
+    margin: 16px 0;
+    border: 2px solid #D0DBFF;
+  }
+  .speech-bubble::before {
+    content: '💬';
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    font-size: 1.2em;
+  }
+  .speech-bubble.right { background: #FFF0F5; border-color: #FFD0E0; }
+  .speech-bubble.right::before { content: '🗣️'; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+  th { background: #2C3E50; color: white; padding: 10px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #EEE; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  tr:hover td { background: #EBF5FB; }
+
+  .tree-diagram {
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    font-family: monospace;
+    overflow-x: auto;
+  }
+  .tree-node {
+    display: inline-block;
+    background: white;
+    border: 2px solid #D0DBFF;
+    border-radius: 8px;
+    padding: 6px 14px;
+    margin: 4px;
+    font-weight: 700;
+    font-size: 0.9em;
+    color: #2C3E50;
+  }
+  .tree-node.root { background: #4A90D9; color: white; border-color: #4A90D9; }
+  .tree-node.np { background: #27AE60; color: white; border-color: #27AE60; }
+  .tree-node.vp { background: #E67E22; color: white; border-color: #E67E22; }
+  .tree-node.leaf { background: #ECF0F1; color: #555; font-size: 0.85em; }
+  .tree-line { color: #aaa; }
+
+  .phoneme-table td:first-child { font-weight: 700; font-size: 1.1em; color: var(--blue); }
+
+  .morpheme-visual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2em;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .morpheme-box {
+    background: white;
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+  }
+  .morpheme-box.free { border-color: var(--blue); color: var(--blue); }
+  .morpheme-box.bound { border-color: var(--orange); color: var(--orange); background: #FEF9E7; }
+  .morpheme-box.result { border-color: var(--green); color: var(--green); background: #EAFAF1; font-size: 1.1em; }
+  .arrow { color: #aaa; font-size: 1.2em; }
+
+  .quiz-card {
+    background: linear-gradient(135deg, #F8F9FA, #EBF5FB);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    border: 2px dashed #AED6F1;
+  }
+  .quiz-card h4 { color: var(--blue); margin-bottom: 12px; }
+  .quiz-answer {
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    border-left: 4px solid var(--green);
+    display: none;
+  }
+  .quiz-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background 0.2s;
+  }
+  .quiz-btn:hover { background: #357ABD; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .summary-item {
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+  }
+  .summary-item h4 { font-size: 1em; margin-bottom: 8px; }
+  .summary-item p { font-size: 0.82em; opacity: 0.9; }
+
+  .sep { height: 60px; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.7em; }
+    .example-compare, .grid2, .grid3 { grid-template-columns: 1fr; }
+    .nav { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">언어심리학 2장</div>
+  <h1>🧠 언어 사용자의 지식</h1>
+  <p>우리는 어떻게 언어를 사용할 수 있을까? 중학생도 쉽게 이해하는 언어학 완전 정복!</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#intro">🌟 개관</a>
+  <a href="#phonology">🔊 음운론</a>
+  <a href="#morphology">🧩 형태론</a>
+  <a href="#syntax">📐 통사론</a>
+  <a href="#meaning">💡 의미론</a>
+  <a href="#summary">📝 요약</a>
+</nav>
+
+<!-- ============ SECTION 0: INTRO ============ -->
+<div class="container" id="intro">
+  <div class="section-header" style="color: var(--purple)">
+    <div class="section-icon" style="background: #F5EEF8">🌟</div>
+    <div>
+      <h2>개관: 언어학의 두 가지 문제</h2>
+      <div class="subtitle">우리도 모르게 쓰는 엄청난 지식</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🤫 '암묵적 지식'이란 뭘까?</h3>
+    <p>우리는 언어를 사용할 때 엄청난 지식을 쓰고 있어. 근데 신기한 건, 그걸 <strong>의식하지 못한다</strong>는 거야!</p>
+    <div class="highlight-box blue" style="margin-top:14px">
+      <strong>암묵적(暗默的)</strong> = 말하지 않아도 알고 있는, 설명하기 어려운 지식<br>
+      마치 자전거 타는 법처럼 — 어떻게 균형을 잡는지 설명하기 어렵지만 그냥 탈 수 있잖아! 🚲
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 쉬운 예시로 보자</h3>
+    <p style="margin-bottom: 14px">아래 두 영어 문장을 읽어봐. 둘 다 똑같은 단어지만 뭔가 다르게 느껴지지 않아?</p>
+    <div class="example-compare">
+      <div class="good">
+        <div class="label" style="color: var(--green)">✅ 문법적으로 맞아!</div>
+        <div class="sentence">"Colorless green ideas sleep furiously."</div>
+        <div style="font-size:0.8em; margin-top:6px; color:#555">(무색의 초록 아이디어가 맹렬히 잠을 잔다)</div>
+        <div style="font-size:0.8em; margin-top:4px; color: var(--green)">의미는 이상하지만 문장 구조는 맞음!</div>
+      </div>
+      <div class="bad">
+        <div class="label" style="color: var(--red)">❌ 문법적으로 틀려!</div>
+        <div class="sentence">"Sleep colorless furiously ideas green."</div>
+        <div style="font-size:0.8em; margin-top:6px; color:#555">(그냥 단어를 막 섞어놓음)</div>
+        <div style="font-size:0.8em; margin-top:4px; color: var(--red)">문장 형태가 아님. 바로 어색하다고 느낌!</div>
+      </div>
+    </div>
+    <div class="highlight-box green">
+      👉 우리는 <strong>"어떤 게 올바른 문장 형태인지"</strong>를 배운 적이 없어도 본능적으로 알아. 이게 바로 암묵적 지식이야!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 언어사용에 필요한 5가지 지식</h3>
+    <table>
+      <tr><th>분야</th><th>한마디 설명</th><th>예시</th></tr>
+      <tr><td><span class="tag blue">음운론</span></td><td>소리 체계 — 어떤 소리를 어떻게 조합하나?</td><td>/p/, /b/, /m/ 같은 소리들의 규칙</td></tr>
+      <tr><td><span class="tag orange">형태론</span></td><td>단어 구조 — 어떻게 단어를 만드나?</td><td>help + ful = helpful</td></tr>
+      <tr><td><span class="tag green">통사론</span></td><td>문장 구조 — 단어를 어떻게 배열하나?</td><td>주어 + 동사 + 목적어</td></tr>
+      <tr><td><span class="tag purple">의미론</span></td><td>의미 — 단어/문장이 무슨 뜻인가?</td><td>"ball" = 공 or 무도회</td></tr>
+      <tr><td><span class="tag red">화용론</span></td><td>맥락 — 상황에 따라 의미가 어떻게 달라지나?</td><td>"창문 좀 닫아줄래?" = 추우니 닫아달라</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔑 언어학의 2가지 핵심 문제</h3>
+    <div class="grid2">
+      <div class="highlight-box blue">
+        <strong>🌱 생산성의 문제</strong><br><br>
+        한정된 단어와 규칙으로 어떻게 <strong>무한한</strong> 문장을 만들 수 있을까?<br><br>
+        <span style="font-size:0.85em">예: 레고 블록(한정된 수)으로 무한한 모양을 만들 수 있는 것처럼!</span>
+      </div>
+      <div class="highlight-box purple">
+        <strong>💫 의미의 문제</strong><br><br>
+        단어들을 조합해서 어떻게 <strong>의미 있는</strong> 말을 할 수 있을까?<br><br>
+        <span style="font-size:0.85em">예: "ball" 하나가 공도 되고 무도회도 되는 이유!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 1: PHONOLOGY ============ -->
+<div class="container" id="phonology">
+  <div class="sep"></div>
+  <div class="section-header" style="color: var(--blue)">
+    <div class="section-icon" style="background: #EBF5FB">🔊</div>
+    <div>
+      <h2>음운론과 생산성</h2>
+      <div class="subtitle">소리의 최소 단위 — 음소부터 시작!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎵 음소(音素)란?</h3>
+    <p style="margin-bottom:14px"><strong>음소</strong>는 단어의 의미를 구별하게 해주는 <strong>소리의 가장 작은 단위</strong>야.</p>
+    <div class="highlight-box orange">
+      <strong>쉬운 예시:</strong><br>
+      • <strong>bat</strong> [bæt] vs <strong>cat</strong> [kæt] → /b/와 /k/ 딱 하나 달라서 의미가 달라짐!<br>
+      • <strong>bite</strong> vs <strong>kite</strong> → 첫 소리 하나 바꾸면 완전히 다른 단어가 돼
+    </div>
+    <div class="highlight-box red" style="margin-top:12px">
+      ⚠️ <strong>중요한 포인트!</strong> 음소는 <em>물리적으로 존재하는 소리가 아니야</em>.<br>
+      여러 비슷한 소리들을 우리 뇌가 하나의 카테고리로 묶은 <strong>추상적인 개념</strong>이야!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔤 음소 vs 이음 — 닮은 듯 다른 소리들</h3>
+    <p style="margin-bottom:14px">하나의 음소 <strong>/t/</strong>인데, 발음은 상황마다 조금씩 달라:</p>
+    <table class="phoneme-table">
+      <tr><th>상황</th><th>예시</th><th>어떻게 발음?</th><th>이름</th></tr>
+      <tr><td>/t/ 단어 맨 앞 + 모음</td><td><strong>t</strong>iger, <strong>t</strong>op</td><td>숨이 팍 나옴 (기식음)</td><td>기식음 /t/</td></tr>
+      <tr><td>/t/ 다른 자음 뒤</td><td>s<strong>t</strong>ew, s<strong>t</strong>op</td><td>숨이 별로 안 나옴</td><td>비기식음 /t/</td></tr>
+      <tr><td>/t/ + 비음 앞</td><td>bu<strong>tt</strong>on</td><td>코에서 소리가 남</td><td>비음화된 /t/</td></tr>
+    </table>
+    <div class="highlight-box green">
+      이 각각의 소리 변이를 <strong>이음(異音)</strong>이라고 해! 음소 /t/는 이런 이음들을 묶어놓은 추상적인 개념이야.
+      마치 "개" 라는 개념이 치와와, 진돗개, 푸들을 다 포함하는 것처럼!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌏 만국음성부호(IPA) — 소리를 정확히 적는 방법</h3>
+    <p style="margin-bottom:14px">영어 알파벳은 소리와 글자가 1:1이 아니라서 따로 기호를 만들었어!</p>
+    <div class="grid2">
+      <div>
+        <strong>자음 예시</strong>
+        <table style="margin-top:8px">
+          <tr><th>기호</th><th>예시 단어</th></tr>
+          <tr><td>p</td><td>pit</td></tr>
+          <tr><td>b</td><td>buy</td></tr>
+          <tr><td>θ</td><td>thick (영어 th 소리)</td></tr>
+          <tr><td>ð</td><td>the (영어 the)</td></tr>
+          <tr><td>ŋ</td><td>thing (뒤에 ng)</td></tr>
+        </table>
+      </div>
+      <div>
+        <strong>모음 예시</strong>
+        <table style="margin-top:8px">
+          <tr><th>기호</th><th>예시 단어</th></tr>
+          <tr><td>i</td><td>meet</td></tr>
+          <tr><td>I</td><td>it</td></tr>
+          <tr><td>æ</td><td>cat</td></tr>
+          <tr><td>u</td><td>booze</td></tr>
+          <tr><td>a</td><td>hot</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏗️ 자음은 어떻게 만들어지나?</h3>
+    <p style="margin-bottom:14px">자음은 세 가지 요소로 구별돼:</p>
+    <div class="grid3">
+      <div class="highlight-box blue" style="margin:0">
+        <strong>1. 유성 vs 무성</strong><br>
+        <span style="font-size:0.9em">목에 손 대고 "바바바" 해봐 — 진동 느껴지면 <strong>유성음</strong>!<br>/b/ = 유성, /p/ = 무성</span>
+      </div>
+      <div class="highlight-box orange" style="margin:0">
+        <strong>2. 조음점</strong><br>
+        <span style="font-size:0.9em">입 어디서 소리를 막나?<br>양순음(양 입술), 치경음(잇몸), 연구개음(목 안쪽) 등</span>
+      </div>
+      <div class="highlight-box green" style="margin:0">
+        <strong>3. 조음방법</strong><br>
+        <span style="font-size:0.9em">어떻게 공기를 막나?<br>파열음(팍!), 마찰음(씨~), 파찰음(치!)</span>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <strong>📊 영어 자음 분류표 (간략)</strong>
+      <table style="margin-top:10px">
+        <tr><th>방법\조음점</th><th>양순음</th><th>치경음</th><th>연구개음</th></tr>
+        <tr><td><strong>파열음 무성</strong></td><td>p (pit)</td><td>t (tick)</td><td>k (kin)</td></tr>
+        <tr><td><strong>파열음 유성</strong></td><td>b (buy)</td><td>d (die)</td><td>g (girl)</td></tr>
+        <tr><td><strong>마찰음 무성</strong></td><td>f (free)</td><td>s (sun)</td><td>—</td></tr>
+        <tr><td><strong>비음</strong></td><td>m (my)</td><td>n (not)</td><td>ŋ (thing)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 모음은 혀의 위치로 구별!</h3>
+    <div class="highlight-box purple">
+      <strong>모음 구별 원리:</strong><br>
+      • <strong>혀의 앞뒤:</strong> 전설(앞) ← → 후설(뒤)<br>
+      • <strong>혀의 높이:</strong> 고모음(위) ↑ ↓ 저모음(아래)<br><br>
+      의사가 "아~" 해보라고 할 때 혀가 내려가는 거 느껴봤지? 그게 저모음 /a/ 소리야!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📏 음운규칙 — 소리를 조합하는 법칙</h3>
+    <div class="highlight-box blue">
+      <strong>연쇄 제약</strong> = 어떤 소리 순서는 허용되고 어떤 건 안 되는 규칙<br><br>
+      • "bluke" → 영어에서 가능한 형태 (bl + 모음 OK!)<br>
+      • "bnuke" → 영어에서 불가능한 형태 (bn + 모음 NO!)<br><br>
+      우리가 이걸 배운 적 없어도 자연스럽게 "어색하다"고 느끼는 거 자체가 암묵적 지식이야!
+    </div>
+    <div class="highlight-box green" style="margin-top:12px">
+      <strong>동화(同化)</strong> = 옆 소리와 비슷하게 변하는 현상<br><br>
+      "button"을 빠르게 발음하면 /t/ 소리가 뒤에 오는 /n/ 때문에 코 소리처럼 변해!<br>
+      이게 바로 발음을 편하게 만드는 동화 현상이야 🤝
+    </div>
+    <div class="highlight-box orange" style="margin-top:12px">
+      <strong>🔑 핵심 아이디어!</strong><br>
+      적은 수의 음소 + 규칙 = <strong>무한한 단어 생산</strong><br>
+      영어는 약 40개의 음소로 수십만 개의 단어를 만들어. 레고 블록처럼!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 A. 음소 vs 이음 구분하기</h4>
+    <p>"pin"의 /p/와 "spin"의 /p/는 같은 음소일까, 다른 음소일까?<br>
+    (힌트: "pin"을 발음할 때와 "spin"을 발음할 때 손을 입 앞에 대보면 다른 느낌이 나!)</p>
+    <button class="quiz-btn" onclick="document.getElementById('qa1').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="qa1">
+      <strong>같은 음소, 다른 이음!</strong><br>
+      • "pin"의 /p/ = 기식음 (숨이 팍 나옴) → pin 발음하면 손에 바람이 느껴져<br>
+      • "spin"의 /p/ = 비기식음 (숨이 덜 나옴) → spin은 s 뒤라서 바람이 덜 느껴져<br><br>
+      하지만 우리는 이 두 소리를 둘 다 /p/라는 <strong>하나의 음소</strong>로 인식해. 이음은 같은 음소의 환경별 변이야!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 B. 연쇄 제약 판단하기</h4>
+    <p>다음 중 영어 단어로 가능할 것 같은 것은? (실제 단어가 아니어도 영어처럼 들리면 OK!)<br>
+    A. "blick"<br>
+    B. "bnick"<br>
+    C. "tluck"<br>
+    D. "flup"</p>
+    <button class="quiz-btn" onclick="document.getElementById('qa2').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="qa2">
+      <strong>A와 D!</strong><br>
+      • "blick" ✅ — bl + 모음 시작은 영어에서 허용 (black, blue 같은 패턴)<br>
+      • "bnick" ❌ — bn 조합은 영어 음운규칙에서 불허<br>
+      • "tluck" ❌ — tl 조합은 영어 어두에 올 수 없어<br>
+      • "flup" ✅ — fl + 모음은 허용 (fly, flock 같은 패턴)<br><br>
+      이걸 배운 적 없어도 자연스럽게 느끼는 게 바로 <strong>연쇄 제약</strong>에 대한 암묵적 지식이야!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 C. 조음 방법 맞추기</h4>
+    <p>다음 소리들의 공통점은 무엇일까? /p/, /t/, /k/<br>
+    (힌트: 발음할 때 공기의 흐름을 어떻게 막는지 생각해봐!)</p>
+    <button class="quiz-btn" onclick="document.getElementById('qa3').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="qa3">
+      모두 <strong>파열음(무성)</strong>이야!<br>
+      • 공기를 완전히 막았다가 터뜨리는 방식 (팍! 소리)<br>
+      • 성대 진동 없음 (목에 손 대면 떨림 없음)<br>
+      • 조음점은 달라: /p/ = 양순음, /t/ = 치경음, /k/ = 연구개음<br><br>
+      반대로 /b/, /d/, /g/는 같은 파열음이지만 <strong>유성음</strong>이야!
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 2: MORPHOLOGY ============ -->
+<div class="container" id="morphology">
+  <div class="sep"></div>
+  <div class="section-header" style="color: var(--orange)">
+    <div class="section-icon" style="background: #FEF9E7">🧩</div>
+    <div>
+      <h2>형태론과 생산성</h2>
+      <div class="subtitle">단어를 조립하는 법 — 레고처럼!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔍 형태소(形態素)란?</h3>
+    <div class="highlight-box orange">
+      <strong>형태소</strong> = 의미를 가진 가장 작은 언어 단위<br><br>
+      예를 들어 "unhelpful"을 분해하면:<br>
+      <span class="tag purple">un-</span> + <span class="tag blue">help</span> + <span class="tag orange">-ful</span><br>
+      (아닌) + (돕다) + (가득한) → 도움이 안 되는
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="highlight-box blue" style="margin:0">
+        <strong>자유 형태소</strong><br>
+        혼자서도 단어가 될 수 있어!<br>
+        <span class="tag blue">help</span> <span class="tag blue">book</span> <span class="tag blue">run</span><br>
+        <span style="font-size:0.85em; color:#555; margin-top:6px; display:block">그냥 혼자 써도 의미가 있어</span>
+      </div>
+      <div class="highlight-box orange" style="margin:0">
+        <strong>구속 형태소</strong><br>
+        혼자 못 서고 다른 것에 붙어야 해!<br>
+        <span class="tag orange">-ful</span> <span class="tag orange">-ed</span> <span class="tag orange">un-</span> <span class="tag orange">-s</span><br>
+        <span style="font-size:0.85em; color:#555; margin-top:6px; display:block">"ful"만 단독으로 쓰면 이상하잖아</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 어휘집(Lexicon) — 머릿속 사전</h3>
+    <div class="highlight-box purple">
+      <strong>어휘집</strong> = 우리가 단어에 대해 갖고 있는 모든 지식의 총합<br><br>
+      • 형태소 목록 (help, -ful, -ness, un- 같은 것들)<br>
+      • 형태소를 조합하는 규칙들<br><br>
+      그냥 단어 외우는 사전이 아니라, 새 단어를 만드는 <strong>조립 설명서</strong> 같은 거야!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔄 굴절규칙 vs 파생규칙</h3>
+
+    <div class="highlight-box green">
+      <strong>굴절규칙</strong> = 같은 의미인데 문장 속 역할에 맞게 형태만 바꿈<br>
+      기본 의미는 <strong>안 바뀜!</strong>
+    </div>
+
+    <div style="margin: 14px 0">
+      <div class="morpheme-visual">
+        <div class="morpheme-box free">cat</div>
+        <span class="arrow">+</span>
+        <div class="morpheme-box bound">-s</div>
+        <span class="arrow">=</span>
+        <div class="morpheme-box result">cats (복수)</div>
+      </div>
+      <div class="morpheme-visual">
+        <div class="morpheme-box free">walk</div>
+        <span class="arrow">+</span>
+        <div class="morpheme-box bound">-ed</div>
+        <span class="arrow">=</span>
+        <div class="morpheme-box result">walked (과거)</div>
+      </div>
+    </div>
+
+    <div class="highlight-box orange" style="margin-top:16px">
+      <strong>파생규칙</strong> = 형태소를 조합해서 아예 <strong>새로운 의미나 품사</strong>를 만들어냄!
+    </div>
+
+    <div style="margin: 14px 0">
+      <div class="morpheme-visual">
+        <div class="morpheme-box free">help</div>
+        <span class="arrow">+</span>
+        <div class="morpheme-box bound">-ful</div>
+        <span class="arrow">=</span>
+        <div class="morpheme-box result">helpful (형용사)</div>
+      </div>
+      <div class="morpheme-visual">
+        <div class="morpheme-box free">tooth</div>
+        <span class="arrow">+</span>
+        <div class="morpheme-box free">paste</div>
+        <span class="arrow">=</span>
+        <div class="morpheme-box result">toothpaste (새 단어!)</div>
+      </div>
+      <div class="morpheme-visual">
+        <div class="morpheme-box free">help</div>
+        <span class="arrow">+</span>
+        <div class="morpheme-box bound">-er</div>
+        <span class="arrow">=</span>
+        <div class="morpheme-box result">helper (동사→명사)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧬 형태론 지식은 타고나는 걸까?</h3>
+    <div class="highlight-box blue">
+      <strong>재미있는 관찰:</strong><br><br>
+      어린 아이들이 처음 영어를 배울 때 종종 이런 실수를 해:<br>
+      <em>"Bill <strong>taked</strong> my bike."</em> (took 이 맞는데)<br><br>
+      왜 이런 실수를 할까? 아이가 "-ed 붙이면 과거" 규칙을 <strong>너무 잘 적용</strong>하기 때문이야!<br>
+      이걸 <strong>유일성 원리</strong>라고 해 — 한 동사에 과거형은 하나만 있어야 한다는 걸 본능적으로 아는 것!
+    </div>
+    <div class="highlight-box green">
+      많은 언어 규칙이 역사 속에서 만들어진 것이지만, 그 규칙을 <strong>자동으로 적용하는 능력</strong>은 우리에게 내재되어 있을 수도 있어.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 1. 형태소를 찾아봐</h4>
+    <p>"unhelpful"을 형태소로 분해하면?</p>
+    <button class="quiz-btn" onclick="document.getElementById('q1').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q1">
+      <strong>un-</strong> (부정 접두사) + <strong>help</strong> (자유 형태소) + <strong>-ful</strong> (구속 형태소) = 3개의 형태소!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 2. 굴절 vs 파생 구분하기</h4>
+    <p>다음 중 <strong>파생규칙</strong>의 예시는 어느 것일까?<br>
+    A. dogs (dog + -s)<br>
+    B. walked (walk + -ed)<br>
+    C. teacher (teach + -er)<br>
+    D. books (book + -s)</p>
+    <button class="quiz-btn" onclick="document.getElementById('q1b').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q1b">
+      <strong>C! teacher (teach + -er)</strong><br>
+      가르치다(동사) → 선생님(명사)으로 품사가 바뀌었어 = 파생규칙!<br>
+      A, B, D는 의미나 품사가 바뀌지 않고 문장 내 역할만 바뀐 굴절규칙이야.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 3. 자유 형태소 vs 구속 형태소</h4>
+    <p>"toothpaste"에서 자유 형태소는 몇 개일까?</p>
+    <button class="quiz-btn" onclick="document.getElementById('q1c').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q1c">
+      <strong>2개!</strong><br>
+      <strong>tooth</strong>(치아, 혼자 쓰일 수 있음) + <strong>paste</strong>(반죽, 혼자 쓰일 수 있음)<br>
+      둘 다 자유 형태소야! 합성어는 자유 형태소끼리 합쳐진 거야.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 3: SYNTAX ============ -->
+<div class="container" id="syntax">
+  <div class="sep"></div>
+  <div class="section-header" style="color: var(--green)">
+    <div class="section-icon" style="background: #EAFAF1">📐</div>
+    <div>
+      <h2>통사론과 생산성</h2>
+      <div class="subtitle">단어를 조합해서 문장 만들기</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌱 반복과 귀환 — 무한한 문장의 비밀!</h3>
+    <p style="margin-bottom:14px">언어가 <strong>무한한 문장</strong>을 만들 수 있는 이유는 두 가지 장치 덕분이야:</p>
+
+    <div class="highlight-box blue">
+      <strong>반복 (Iteration)</strong> = 문장 끝에 계속 구를 덧붙이는 것<br><br>
+      <div style="background:white; border-radius:8px; padding:12px; margin-top:8px; font-size:0.92em">
+        The student likes the professor.<br>
+        The student likes the professor <span style="background:#AED6F1; border-radius:4px; padding:1px 6px">who tells interesting stories</span>.<br>
+        The student likes the professor who tells interesting stories <span style="background:#A9DFBF; border-radius:4px; padding:1px 6px">in her afternoon class</span>.<br>
+        <em style="color:#aaa; font-size:0.85em">... 계속 덧붙일 수 있어!</em>
+      </div>
+    </div>
+
+    <div class="highlight-box orange" style="margin-top:14px">
+      <strong>귀환 (Recursion)</strong> = 문장 <em>안에</em> 또 다른 문장/구를 집어넣는 것<br><br>
+      <div style="background:white; border-radius:8px; padding:12px; margin-top:8px; font-size:0.92em">
+        The student <span style="background:#FAD7A0; border-radius:4px; padding:1px 6px">who often falls asleep in classes <span style="background:#F0B27A; border-radius:4px; padding:1px 4px">held in the afternoons</span></span> likes the professor.<br><br>
+        <em style="color:#aaa; font-size:0.85em">문장 안에 문장, 그 안에 또 구 — 마치 러시아 인형 같아! 🪆</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📉 유한상태 문법의 한계</h3>
+    <div class="highlight-box red">
+      <strong>유한상태 문법</strong> = 행동주의 관점 — 문장은 단어들이 하나씩 연결된 연쇄<br><br>
+      <em>"The → lucky/tired → boy/girl → saw/tasted → treats/defeat"</em><br><br>
+      문제: 이 방식으로는 <strong>귀환을 설명할 수 없어!</strong>
+    </div>
+
+    <div class="highlight-box orange" style="margin-top:12px">
+      <strong>핵심 문제:</strong> 왜 아래 문장에서 "have"가 아닌 "has"일까?<br><br>
+      "<u>Jason</u>, who was married to Amanda while dating Karen, and who only pretended to be dying... <strong>has</strong> now dedicated his life..."<br><br>
+      → 중간에 엄청나게 긴 귀환 구문이 끼어 있어도 첫 주어 Jason이 3인칭 단수라는 걸 알고 has를 써야 해!<br>
+      단순히 인접한 단어들만 보는 유한상태 문법으론 이걸 설명 못 해.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌳 촘스키의 변형 문법 — 혁명적인 이론!</h3>
+    <div class="highlight-box purple">
+      언어학자 <strong>Noam Chomsky(노엄 촘스키)</strong>는 모든 언어에 공통된 <strong>보편 문법</strong>이 있다고 주장했어.<br><br>
+      핵심 아이디어: 통사론은 의미와 별개야!<br>
+      → "Colorless green ideas sleep furiously" — 의미는 말도 안 되지만 문법은 완벽해!
+    </div>
+
+    <div style="margin-top:16px">
+      <strong>두 가지 핵심 규칙:</strong>
+      <div class="grid2" style="margin-top:10px">
+        <div class="highlight-box blue" style="margin:0">
+          <strong>구절구조 규칙</strong><br>
+          문장의 뼈대를 만드는 규칙<br>
+          S → NP + VP<br>
+          NP → DET + N<br>
+          VP → V + NP
+        </div>
+        <div class="highlight-box orange" style="margin:0">
+          <strong>변형 규칙</strong><br>
+          뼈대 안에서 요소들을 이동/삭제/추가<br>
+          능동 → 수동<br>
+          평서문 → 의문문
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌳 구절구조 나무그림</h3>
+    <p style="margin-bottom:14px">문장 "<strong>The student likes the professor</strong>"를 나무그림으로 표현하면:</p>
+
+    <div class="tree-diagram">
+      <div>
+        <span class="tree-node root">S (문장)</span>
+      </div>
+      <div style="margin: 6px 0; color:#aaa; font-size:1.5em">/ \</div>
+      <div>
+        <span class="tree-node np">NP (명사구)</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="tree-node vp">VP (동사구)</span>
+      </div>
+      <div style="margin: 6px 0; color:#aaa">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / \</div>
+      <div>
+        <span class="tree-node">DET</span>
+        <span class="tree-node">N</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="tree-node">V</span>
+        <span class="tree-node np">NP</span>
+      </div>
+      <div style="margin: 6px 0; color:#aaa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / \</div>
+      <div>
+        <span class="tree-node leaf">The</span>
+        <span class="tree-node leaf">student</span>
+        &nbsp;
+        <span class="tree-node leaf">likes</span>
+        <span class="tree-node leaf">the</span>
+        <span class="tree-node leaf">professor</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 0.85em; color: #666; font-family: sans-serif">
+        🌿 문장의 계층적 구조를 한눈에 볼 수 있어! 단순한 단어 나열이 아니라 구(phrase)가 위계적으로 쌓인 거야.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔄 심층구조 vs 표면구조</h3>
+    <div class="example-compare">
+      <div style="background: #EBF5FB; border-radius:10px; padding:16px">
+        <div class="label" style="color: var(--blue); font-size:0.85em; font-weight:700; margin-bottom:8px">심층구조 (Deep Structure)</div>
+        <div style="font-size:0.9em">구절구조 규칙으로 만들어진 <strong>원래 형태</strong><br><br>Jack → put → the car → in the garage<br>(Jack이 주어, 능동태 기본 형태)</div>
+      </div>
+      <div style="background: #FEF9E7; border-radius:10px; padding:16px">
+        <div class="label" style="color: var(--orange); font-size:0.85em; font-weight:700; margin-bottom:8px">표면구조 (Surface Structure)</div>
+        <div style="font-size:0.9em">변형 규칙 적용 후 <strong>실제로 말해진 형태</strong><br><br>The car → was put → in the garage<br>(수동태로 변형됨)</div>
+      </div>
+    </div>
+    <div class="highlight-box green" style="margin-top:12px">
+      💡 이 두 문장은 표현은 다르지만 사실 <strong>같은 의미</strong>야! 심층구조는 같고, 표면구조만 다른 것. 변형 문법이 이걸 설명해줘.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 어휘문법 — 변형규칙이 필요 없다고?</h3>
+    <div class="highlight-box orange">
+      <strong>격문법 (Case Grammar)</strong> = 어휘(단어) 자체에 이미 역할 정보가 담겨 있다!<br><br>
+      • "The <strong>key</strong> opened the door" — key는 도구<br>
+      • "The janitor opened the door with a <strong>key</strong>" — key는 여전히 도구<br><br>
+      문법 구조에서 key 위치가 달라도, 어휘집에 "key = 문을 여는 도구"라는 정보가 있으니 따로 변형 규칙 없이도 이해 가능!
+    </div>
+    <div class="highlight-box blue" style="margin-top:12px">
+      <strong>어휘기능 문법</strong> = "Jack gave the dog a bone" 과 "A bone was given to the dog by Jack"<br>
+      → give와 given 두 형태에 대한 정보가 이미 어휘집에 들어있으므로 변형 규칙이 불필요!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 4. 반복과 귀환 구분하기</h4>
+    <p>다음 중 귀환(recursion)의 예시는?<br>
+    A. "He eats pizza with olives with mushrooms with cheese."<br>
+    B. "The girl <u>who loves music</u> won the contest."</p>
+    <button class="quiz-btn" onclick="document.getElementById('q2').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q2">
+      <strong>B!</strong> 문장 안에 또 다른 절("who loves music")이 내포된 게 귀환이야. A는 구를 계속 덧붙이는 반복이야.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 5. 심층구조와 표면구조</h4>
+    <p>다음 두 문장의 관계를 설명해봐:<br>
+    A. "Jack loves Mary."<br>
+    B. "Mary is loved by Jack."</p>
+    <button class="quiz-btn" onclick="document.getElementById('q2b').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q2b">
+      A와 B는 <strong>심층구조가 같고, 표면구조가 달라!</strong><br>
+      A는 능동태(기본 구절구조 규칙 → 심층구조)<br>
+      B는 수동태(변형 규칙 적용 → 표면구조)<br>
+      의미는 같지만, 요소의 배열이 달라진 거야!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 6. 유한상태 문법의 한계</h4>
+    <p>아래 문장에서 동사는 "has"와 "have" 중 어느 것이 맞고, 왜 그럴까?<br>
+    <em>"The student who often falls asleep in classes held in the afternoons ___ now graduated."</em></p>
+    <button class="quiz-btn" onclick="document.getElementById('q2c').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q2c">
+      <strong>"has"가 맞아!</strong><br>
+      주어는 맨 앞의 "The student"(3인칭 단수)이기 때문이야.<br>
+      중간에 긴 귀환 구문이 끼어 있어도, 우리 뇌는 문장의 <strong>위계 구조</strong>를 파악하고 주어와 동사를 연결해.<br>
+      유한상태 문법(인접 단어만 보는 방식)은 이걸 설명하지 못해 — 그래서 촘스키의 변형 문법이 필요한 거야!
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 4: MEANING ============ -->
+<div class="container" id="meaning">
+  <div class="sep"></div>
+  <div class="section-header" style="color: var(--red)">
+    <div class="section-icon" style="background: #FDEDEC">💡</div>
+    <div>
+      <h2>의미의 문제</h2>
+      <div class="subtitle">어떻게 같은 말이 다른 뜻을 가질까?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🤔 의미란 무엇일까?</h3>
+    <div class="grid2">
+      <div class="highlight-box blue" style="margin:0">
+        <strong>다른 표현 → 같은 의미</strong><br><br>
+        <em>"가서 책상을 치워야 할 것 같소."</em><br>
+        = <em>"자네는 해고야."</em><br><br>
+        완전히 다른 말인데 의미는 같아!
+      </div>
+      <div class="highlight-box orange" style="margin:0">
+        <strong>같은 표현 → 다른 의미</strong><br><br>
+        맥락에 따라 "자네는 해고야"가:<br>
+        • 구조조정 상황 = 진짜 해고<br>
+        • 승진 축하 자리 = 농담!<br><br>
+        같은 말도 맥락이 의미를 바꿔!
+      </div>
+    </div>
+    <div class="highlight-box green" style="margin-top:14px">
+      이게 바로 통사론만으론 설명이 안 되는 이유야. <strong>의미론</strong>과 <strong>화용론</strong>이 필요해!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏛️ 진리조건적 의미론 — 철학자 Frege의 이론</h3>
+    <p style="margin-bottom:14px">19세기 철학자 Frege는 표현의 의미를 두 가지로 나눴어:</p>
+
+    <div class="grid2">
+      <div style="background: #EBF5FB; border-radius:12px; padding:20px">
+        <div style="font-size:1.5em; margin-bottom:8px">👈</div>
+        <strong>지시 (Reference)</strong><br>
+        그 표현이 실제로 가리키는 것<br><br>
+        <span class="tag blue">the morning star</span><br>
+        <span class="tag blue">the evening star</span><br>
+        → 둘 다 <strong>금성(Venus)</strong>을 가리킴<br>
+        지시물은 <strong>같아!</strong>
+      </div>
+      <div style="background: #F5EEF8; border-radius:12px; padding:20px">
+        <div style="font-size:1.5em; margin-bottom:8px">💭</div>
+        <strong>의의 (Sense)</strong><br>
+        그 표현이 가진 설명적 의미<br><br>
+        <span class="tag purple">the morning star</span> = 아침에 보이는 밝은 별<br>
+        <span class="tag purple">the evening star</span> = 저녁에 보이는 밝은 별<br>
+        의의는 <strong>달라!</strong>
+      </div>
+    </div>
+
+    <div class="highlight-box green" style="margin-top:16px">
+      <strong>💡 쉬운 예시:</strong><br>
+      "아이유"와 "Love Poem을 부른 가수"는 같은 사람을 가리키지만(지시 동일), 설명 방식은 달라(의의 다름)!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌍 가능세계와 진리값</h3>
+    <div class="highlight-box blue">
+      <strong>가능세계(Possible World)</strong> = 우리 세계 + 가능한 모든 다른 세계들<br><br>
+      문장의 의미 = 그 문장이 어느 가능세계에서 참(True)인지를 아는 것!
+    </div>
+
+    <div style="margin-top:16px; background:#F8F9FA; border-radius:12px; padding:20px">
+      <strong>진리조건적 의미관계</strong>
+      <table style="margin-top:12px">
+        <tr><th>번호</th><th>문장</th><th>관계 설명</th></tr>
+        <tr>
+          <td>(23)</td>
+          <td>Jack dumped Martha.</td>
+          <td><span class="tag red">반의관계</span> (23)이 참이면 (24)는 반드시 거짓</td>
+        </tr>
+        <tr>
+          <td>(24)</td>
+          <td>Martha dumped Jack.</td>
+          <td><span class="tag red">반의관계</span> (24)이 참이면 (23)은 반드시 거짓</td>
+        </tr>
+        <tr>
+          <td>(25)</td>
+          <td>Martha broke up with Jack.</td>
+          <td><span class="tag green">동의관계</span> (24)와 항상 같이 참, 같이 거짓</td>
+        </tr>
+        <tr>
+          <td>(26)</td>
+          <td>Martha and Jack are no longer a couple.</td>
+          <td><span class="tag blue">함의관계</span> (24)가 참이면 (26)도 반드시 참</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="highlight-box orange" style="margin-top:14px">
+      <strong>함의 (Entailment)</strong> = 한 문장이 참이면 논리적으로 다른 문장도 반드시 참이 되는 관계<br><br>
+      "Martha dumped Jack" → 반드시 → "Martha and Jack are no longer a couple"<br>
+      (첫 문장이 참이면, 두 번째 문장도 반드시 참이야!)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 인지문법 — 마음속 그림으로 이해하기</h3>
+    <div class="highlight-box purple">
+      <strong>인지문법</strong> = 언어를 <strong>정신모형(mental model)</strong>으로 해석하는 이론<br><br>
+      정신모형 = 우리 머릿속에 있는 세계의 내부 표현<br>
+      단어를 들으면 그냥 기호가 아니라 <strong>이미지, 관계, 구조</strong>를 머릿속에 그려냄!
+    </div>
+
+    <p style="margin: 16px 0 10px; font-weight:700">정신모형의 두 가지 구성 요소:</p>
+    <div class="grid2">
+      <div class="highlight-box blue" style="margin:0">
+        <strong>기본수준개념</strong><br>
+        어떤 범주를 가장 쉽게 떠올릴 수 있는 수준<br><br>
+        "동물"보다 "개"가, "개"보다 "진돗개"가 구체적이지? 기본 수준은 중간 정도인 "개"!
+      </div>
+      <div class="highlight-box orange" style="margin:0">
+        <strong>심상도식 (Image Schema)</strong><br>
+        대상들의 관계를 나타내는 단순한 모형<br><br>
+        • 그릇 도식: 안/밖<br>
+        • 경로 도식: 시작→이동→끝<br>
+        • 부분-전체 도식
+      </div>
+    </div>
+
+    <div class="highlight-box green" style="margin-top:16px">
+      <strong>재미있는 예시 — "over"의 여러 의미:</strong><br><br>
+      • "I flew <strong>over</strong> the mountain" → 경로 도식 (지표 위를 지나가는 이미지)<br>
+      • "Math's relationship with Jack is <strong>over</strong>" → 경계선 도식 (관계가 경계선을 넘어감)<br><br>
+      같은 단어 "over"가 다른 심상도식으로 다른 의미를 표현하는 거야! 🤯
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 7. 동의, 반의, 함의 구분하기</h4>
+    <p>A: "It's raining." / B: "The ground is wet." 의 관계는?</p>
+    <button class="quiz-btn" onclick="document.getElementById('q3').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q3">
+      <strong>함의(Entailment)!</strong> A가 참이라면(비가 오면) B도 참이 될 가능성이 높지만, B가 참이라고 해서(바닥이 젖었다고 해서) 반드시 A가 참(비가 온 것)은 아니야. 물을 뿌렸을 수도 있으니까!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 8. 지시와 의의 구분하기</h4>
+    <p>다음 두 표현의 지시와 의의가 같은지 다른지 판단해봐:<br>
+    A: "대한민국의 현재 수도"<br>
+    B: "서울"</p>
+    <button class="quiz-btn" onclick="document.getElementById('q3b').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q3b">
+      <strong>지시는 같고, 의의는 달라!</strong><br>
+      • 지시(reference): 둘 다 같은 도시 "서울"을 가리켜<br>
+      • 의의(sense): A는 "대한민국에서 수도 기능을 하는 도시"라는 설명을, B는 고유명사 자체의 의미를 가져<br><br>
+      Frege가 morning star / evening star로 설명한 것과 똑같은 원리야!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 9. 인지문법 — 심상도식 찾기</h4>
+    <p>다음 문장에서 "over"가 어떤 심상도식을 사용하는지 구분해봐:<br>
+    A: "The bird flew over the lake."<br>
+    B: "Their argument is over."</p>
+    <button class="quiz-btn" onclick="document.getElementById('q3c').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q3c">
+      <strong>A: 경로 도식(Path schema)</strong><br>
+      새가 호수 위를 지나가는 이동 경로 이미지 → "TR(새)이 LM(호수) 위를 지나감"<br><br>
+      <strong>B: 경계선 도식</strong><br>
+      논쟁이 어떤 경계선(끝)을 넘어 반대편으로 간 이미지 → "끝났다"<br><br>
+      같은 "over"지만 머릿속에 그리는 그림(심상)이 달라서 의미가 다르게 쓰이는 거야!
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <h4>🧪 퀴즈 10. 언어학의 두 문제 — 최종 통합 문제!</h4>
+    <p>"강아지가 공원에서 공을 가지고 논다"는 문장을 보고:<br>
+    1) 이 문장에서 '생산성'과 관련된 특징을 하나 찾아봐<br>
+    2) '의미의 문제'와 관련된 특징을 하나 찾아봐</p>
+    <button class="quiz-btn" onclick="document.getElementById('q3d').style.display='block'">정답 보기 👀</button>
+    <div class="quiz-answer" id="q3d">
+      <strong>1) 생산성:</strong><br>
+      "공원에서" 뒤에 "매일 오후에", "파란 줄에 묶인 채로" 같은 구를 계속 덧붙일 수 있어(반복!). 또한 "강아지가 [옆집에서 온] 공원에서..."처럼 내포도 가능해(귀환!). 한정된 단어로 무한히 표현 가능!<br><br>
+      <strong>2) 의미의 문제:</strong><br>
+      "공"은 문맥에 따라 실제 공(ball)일 수도 있고, 공처럼 둥근 다른 것일 수도 있어. 또한 "논다"는 단어가 단순히 그 행동을 묘사하는 것을 넘어 "즐거움, 자유로움"이라는 함의를 가질 수도 있어.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 5: SUMMARY ============ -->
+<div class="container" id="summary">
+  <div class="sep"></div>
+  <div class="section-header" style="color: #2C3E50">
+    <div class="section-icon" style="background: #F4F6F7">📝</div>
+    <div>
+      <h2>전체 요약 정리</h2>
+      <div class="subtitle">한눈에 보는 2장 핵심 내용!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ 언어심리학 2장 핵심 지도</h3>
+    <div class="summary-grid">
+      <div class="summary-item" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+        <h4>🔑 핵심 개념</h4>
+        <p>언어 사용에는 의식하지 못하는 <strong>암묵적 지식</strong>이 필요하다</p>
+      </div>
+      <div class="summary-item" style="background: linear-gradient(135deg, #2196F3, #21CBF3)">
+        <h4>🔊 음운론</h4>
+        <p>음소 = 의미 구별 최소 소리 단위. 이음 = 음소의 변이형</p>
+      </div>
+      <div class="summary-item" style="background: linear-gradient(135deg, #E67E22, #F39C12)">
+        <h4>🧩 형태론</h4>
+        <p>형태소로 단어 조합. 굴절규칙(형태 변화) vs 파생규칙(의미 변화)</p>
+      </div>
+      <div class="summary-item" style="background: linear-gradient(135deg, #27AE60, #2ECC71)">
+        <h4>📐 통사론</h4>
+        <p>반복+귀환으로 무한한 문장. 촘스키: 구절구조+변형규칙</p>
+      </div>
+      <div class="summary-item" style="background: linear-gradient(135deg, #E74C3C, #C0392B)">
+        <h4>💡 의미론</h4>
+        <p>Frege: 지시 vs 의의. 진리조건, 가능세계. 인지문법의 정신모형</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 시험에 꼭 나오는 개념 정리</h3>
+    <table>
+      <tr><th>개념</th><th>정의 (한 줄)</th><th>예시</th></tr>
+      <tr><td><span class="tag blue">음소</span></td><td>의미 구별 최소 소리 단위</td><td>/b/ vs /p/ (bat vs pat)</td></tr>
+      <tr><td><span class="tag blue">이음</span></td><td>같은 음소의 환경별 변이</td><td>기식음 /t/ vs 비기식음 /t/</td></tr>
+      <tr><td><span class="tag orange">형태소</span></td><td>의미 가진 최소 언어 단위</td><td>un-, help, -ful</td></tr>
+      <tr><td><span class="tag orange">굴절규칙</span></td><td>문장 내 역할 맞춰 형태 변화</td><td>cat → cats, walk → walked</td></tr>
+      <tr><td><span class="tag orange">파생규칙</span></td><td>형태소 조합으로 새 의미/품사</td><td>help + er = helper</td></tr>
+      <tr><td><span class="tag green">반복</span></td><td>문장 끝에 구를 덧붙임</td><td>...professor who tells stories in class</td></tr>
+      <tr><td><span class="tag green">귀환</span></td><td>문장 안에 절/구가 내포</td><td>The student [who sleeps] likes...</td></tr>
+      <tr><td><span class="tag green">심층구조</span></td><td>구절구조 규칙의 원래 형태</td><td>Jack put the car in the garage</td></tr>
+      <tr><td><span class="tag green">표면구조</span></td><td>변형규칙 적용 후 실제 형태</td><td>The car was put in the garage</td></tr>
+      <tr><td><span class="tag red">지시</span></td><td>표현이 나타내는 실제 사물</td><td>morning star = 금성</td></tr>
+      <tr><td><span class="tag red">의의</span></td><td>표현의 설명적 의미</td><td>아침에 보이는 밝은 별</td></tr>
+      <tr><td><span class="tag red">함의</span></td><td>한 문장에서 논리적으로 따라오는 것</td><td>"비가 온다" → "바닥이 젖는다"</td></tr>
+      <tr><td><span class="tag purple">심상도식</span></td><td>대상 관계를 표현하는 정신 모형</td><td>container, path, part-whole</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>💬 언어학의 2가지 핵심 문제 — 최종 정리</h3>
+    <div class="grid2">
+      <div style="background: linear-gradient(135deg, #4A90D9, #5DADE2); border-radius:14px; padding:24px; color:white">
+        <div style="font-size:2em; margin-bottom:10px">🌱</div>
+        <strong style="font-size:1.1em">생산성의 문제</strong>
+        <p style="margin-top:10px; opacity:0.9; font-size:0.9em">
+          한정된 음소 → 무한한 단어<br>
+          한정된 단어 → 무한한 문장<br><br>
+          음운론 + 형태론 + 통사론의<br>
+          규칙 체계가 이걸 가능하게 해!
+        </p>
+      </div>
+      <div style="background: linear-gradient(135deg, #8E44AD, #A569BD); border-radius:14px; padding:24px; color:white">
+        <div style="font-size:2em; margin-bottom:10px">💫</div>
+        <strong style="font-size:1.1em">의미의 문제</strong>
+        <p style="margin-top:10px; opacity:0.9; font-size:0.9em">
+          어떻게 임의적 기호에서 의미가?<br>
+          어떻게 맥락이 의미를 바꾸나?<br><br>
+          진리조건 의미론 + 인지문법의<br>
+          정신모형이 이걸 설명해!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 40px 20px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 20px; color:white; margin-top:20px">
+    <div style="font-size:2.5em; margin-bottom:12px">🎉</div>
+    <h3 style="font-size:1.5em; margin-bottom:10px">수고했어! 2장 완전 정복!</h3>
+    <p style="opacity:0.9; max-width:500px; margin:0 auto">
+      우리가 매일 쓰는 언어 뒤에 이렇게 복잡한 규칙 체계가 숨어 있었어.
+      근데 더 놀라운 건 우리가 그걸 의식하지 않고도 완벽하게 쓰고 있다는 거야.
+      우리 모두 언어 천재였어! 🧠✨
+    </p>
+  </div>
+  <div class="sep"></div>
+</div>
+
+<script>
+// smooth scroll
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
